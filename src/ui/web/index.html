@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d0b">
+<title>Triage Mesh / Field Unit</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<main class="unit" id="unit">
+  <header class="hdr">
+    <div class="brand">
+      <span class="mark">TRIAGE</span><span class="mark mesh">MESH</span>
+      <span class="reg">FIELD UNIT</span>
+    </div>
+    <div class="status">
+      <span class="unit-id" id="unitId">UNIT &middot; ----</span>
+      <span class="led led-idle" id="led"><i></i><b id="ledTxt">STANDBY</b></span>
+    </div>
+  </header>
+
+  <section class="gauges">
+    <div class="gauge cloud" id="cloudGauge">
+      <span class="g-key">CLOUD EGRESS</span>
+      <span class="g-num"><span id="cloudVal">0</span><em>B</em></span>
+      <span class="g-lock">&#9679; SEALED</span>
+    </div>
+    <div class="gauge peer">
+      <span class="g-key">TO HUB PEER &middot; E2E</span>
+      <span class="g-num"><span id="peerVal">0</span><em>B</em></span>
+      <span class="g-sub" id="peerSub">no link</span>
+    </div>
+  </section>
+
+  <section class="screen" id="screen">
+    <!-- CAPTURE -->
+    <div class="scene" data-scene="capture" id="sceneCapture">
+      <div class="capframe">
+        <span class="ret tl"></span><span class="ret tr"></span><span class="ret bl"></span><span class="ret br"></span>
+        <span class="capline"></span>
+        <p class="cap-hint">PHOTOGRAPH A MED LABEL<br>OR REFERRAL</p>
+        <label class="cap-shot">
+          <input type="file" accept="image/*" capture="environment" id="fileIn" hidden>
+          <span>&#9678; CAPTURE</span>
+        </label>
+      </div>
+      <p class="cap-or">or run a recorded case</p>
+      <div class="cases">
+        <button class="case" data-id="chest-pain"><b>CHEST PAIN</b><span>52y M &middot; warfarin</span></button>
+        <button class="case" data-id="peds-fever"><b>INFANT FEVER</b><span>6 wk &middot; 38.7&deg;C</span></button>
+        <button class="case" data-id="asthma"><b>ASTHMA</b><span>24y F &middot; SpO2 90</span></button>
+      </div>
+      <button class="intruder" id="intruderBtn">&#9888; simulate untrusted device (off-roster)</button>
+    </div>
+
+    <!-- RUN -->
+    <div class="scene" data-scene="run" id="sceneRun" hidden>
+      <div class="block deid" id="bDeid" hidden>
+        <div class="block-h"><span class="dot"></span>ON-DEVICE DE-IDENTIFY</div>
+        <p class="raw" id="rawNote"></p>
+        <div class="deid-meter"><span id="redCount">0</span> IDENTIFIERS STRIPPED <span class="leak" id="leak">0 LEAKED</span></div>
+      </div>
+
+      <div class="block sdq" id="bSdq" hidden>
+        <div class="block-h"><span class="dot"></span>STRUCTURED QUERY <em>the only payload that leaves</em></div>
+        <dl class="sdq-grid" id="sdqGrid"></dl>
+      </div>
+
+      <div class="block xfer" id="bXfer" hidden>
+        <div class="xfer-line"><span class="node-a">UNIT</span><span class="wire"><i></i></span><span class="node-b">HUB</span></div>
+        <p class="xfer-cap" id="xferCap">delegating completion to MedPsy-4B</p>
+      </div>
+
+      <div class="block card" id="bCard" hidden>
+        <div class="card-top">
+          <span class="acuity" id="acuity">----</span>
+          <span class="esc" id="esc"></span>
+        </div>
+        <p class="readout" id="readout"></p>
+        <div class="sect" id="flagsSect" hidden><h4>RED FLAGS</h4><ul id="flags"></ul></div>
+        <div class="sect" id="rxSect" hidden><h4>DRUG INTERACTIONS</h4><ul id="rx"></ul></div>
+        <div class="sect" id="dxSect" hidden><h4>DIFFERENTIALS</h4><ol id="dx"></ol></div>
+      </div>
+
+      <div class="block handout" id="bHandout" hidden>
+        <div class="block-h"><span class="dot"></span>PATIENT HANDOUT <em id="handoutLang">EN</em></div>
+        <p class="handout-txt" id="handoutTxt"></p>
+        <div class="handout-ctl">
+          <button class="hbtn" id="speakBtn">&#9658; READ ALOUD</button>
+          <button class="hbtn ghost" id="langBtn">ES &#8644; EN</button>
+        </div>
+      </div>
+
+      <div class="block attest" id="bAttest" hidden>
+        <div class="att-row"><span>CLOUD INFERENCE</span><b class="ok" id="aCloud">0 bytes</b></div>
+        <div class="att-row"><span>SDQ TO HUB</span><b id="aPeer">0 bytes &middot; E2E</b></div>
+        <div class="att-row"><span>TIER</span><b id="aTier">DELEGATED</b></div>
+        <div class="att-row"><span>PROMPT HASH</span><b class="mono" id="aHash">--</b></div>
+      </div>
+
+      <button class="restart" id="restart1" hidden>&#8634; NEW PATIENT</button>
+    </div>
+
+    <!-- REFUSED -->
+    <div class="scene scene-refused" data-scene="refused" id="sceneRefused" hidden>
+      <div class="refused-stamp">REJECTED</div>
+      <p class="refused-h">HANDSHAKE REFUSED</p>
+      <p class="refused-sub" id="refusedSub">pubkey not on the clinic roster</p>
+      <p class="refused-bytes">0 BYTES SERVED &middot; MODEL NEVER INVOKED</p>
+      <button class="restart" id="restart2">&#8634; BACK</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>RESEARCH / EDUCATION ONLY &middot; NOT A MEDICAL DEVICE</span>
+    <span class="foot-hub" id="footHub">HUB ----</span>
+  </footer>
+</main>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

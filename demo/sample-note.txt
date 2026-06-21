@@ -1,0 +1,6 @@
+Patient: John Doe, 52yo male, MRN 88213. Seen 03/14/2026.
+Contact 555-123-4567, email john.doe@example.com, 42 Maple Street, 90210.
+c/o crushing chest pain radiating to the left arm since this morning, with sweating and
+shortness of breath. HR 104, BP 150/95 mmHg. Hx hypertension. On warfarin 5mg and aspirin 75mg. NKDA.
+
+[SYNTHETIC — fabricated PHI for a de-identification demo. No real patient data. See DISCLAIMER.md.]

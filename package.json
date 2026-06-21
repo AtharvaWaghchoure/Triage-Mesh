@@ -1,0 +1,46 @@
+{
+  "name": "triage-mesh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A zero-cloud P2P medical triage mesh on QVAC — MedPsy behind a public-key firewall, 0-PHI-egress.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "smoke": "node scripts/smoke.js",
+    "poc:firewall": "node scripts/firewall-poc.js",
+    "test:triage": "node scripts/triage-test.js",
+    "test:rag": "node scripts/rag-test.js",
+    "test:rag-delegate": "node scripts/rag-delegate-test.js",
+    "test:intake": "node scripts/intake-test.js",
+    "test:ocr": "node scripts/ocr-test.js",
+    "test:stt": "node scripts/stt-test.js",
+    "test:handout": "node scripts/handout-test.js",
+    "test:provenance": "node scripts/provenance-test.js",
+    "redteam": "node scripts/redteam.js",
+    "eval": "node scripts/eval.js",
+    "eval:selftest": "node scripts/eval.js --selftest",
+    "make:label": "python3 demo/make-sample-label.py demo/sample-label.png",
+    "make:audio": "bash demo/make-sample-audio.sh demo/sample-consult.wav",
+    "demo:triage": "node scripts/triage-demo.js",
+    "hub": "node src/hub/run-hub.js",
+    "consumer": "node src/consumer/run-consumer.js",
+    "dashboard": "node src/ui/dashboard.js",
+    "enroll": "node scripts/enroll.js",
+    "whoami": "node scripts/whoami.js",
+    "pull-models": "node scripts/pull-models.js",
+    "verify:real": "bash scripts/verify-real.sh",
+    "demo:capture": "bash scripts/demo-capture.sh",
+    "fanout": "bash scripts/fanout.sh",
+    "web": "node src/ui/web/server.js",
+    "train": "node scripts/train.js",
+    "train:dataset": "node scripts/train.js --dataset-only",
+    "spike:tablet": "node scripts/print-doc.js docs/TABLET_SPIKE.md"
+  },
+  "dependencies": {
+    "@qvac/sdk": "latest",
+    "@noble/ed25519": "^2.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+Clinician: This is a 52-year-old male. Date of birth March 14 1972. Contact number 555-123-4567.
+Clinician: What brings you in today?
+Patient: I'm John Doe. I've had chest pain since this morning, radiating to my left arm, with sweating and shortness of breath.
+Patient: I take warfarin and aspirin, and I have high blood pressure.
+Clinician: Heart rate 104. Blood pressure 150 over 95.

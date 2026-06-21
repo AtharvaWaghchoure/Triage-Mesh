@@ -1,0 +1,28 @@
+node_modules/
+# QVAC model artifacts (multi-GB) and runtime cache
+models/
+*.gguf
+*.bin
+*.onnx
+.qvac/
+.cache/
+# Local identities / keystore — NEVER commit private keys
+keys/
+*.key
+# Run artifacts (regenerate from one clean demo run)
+*.log
+audit/*.jsonl
+demo/artifacts/*
+!demo/artifacts/.gitkeep
+# Generated demo media + LoRA dataset/outputs (regenerate via make:label / make:audio / train)
+demo/*.png
+demo/*.wav
+personalization/data/
+personalization/out/
+# Agent/IDE state and reference docs (not part of the project)
+.claude/
+*.pdf
+# Misc
+.DS_Store
+.env
+.env.*
